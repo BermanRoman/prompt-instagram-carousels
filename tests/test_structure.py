@@ -8,7 +8,8 @@ REQUIRED = ["AGENTS.md", "README.md", "carousels.md", "instagram-carousels.md", 
             "workflow.md", "references/methodology.md", "references/format.md", "templates/task.md",
             "docs/migration.md", "scripts/check_form.py", ".gitignore",
             "roles/strategist.md", "roles/writer.md", "roles/designer.md",
-            "roles/integrity-editor.md", "roles/target-reader.md"]
+            "roles/integrity-editor.md", "roles/target-reader.md",
+            "roles/breaker.md"]
 FORBIDDEN = ["/Users/", "iziizibro", "Motion", "Дело №"]
 
 
@@ -39,7 +40,7 @@ class Structure(unittest.TestCase):
                 continue
             for word in FORBIDDEN:
                 self.assertNotIn(word, body, f"{path.name}: {word}")
-            self.assertFalse(re.search("[​-‏⁠﻿]", body), path.name)
+            self.assertFalse(re.search("[\u200b-\u200f\u2060\ufeff]", body), path.name)
 
     def test_key_rules_kept(self):
         method = (ROOT / "references/methodology.md").read_text(encoding="utf-8")
